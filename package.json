@@ -1,0 +1,12 @@
+{
+  "name": "flappy-kiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flappy Kiro: a browser game, no build step",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "fast-check": "^3.23.0"
+  }
+}

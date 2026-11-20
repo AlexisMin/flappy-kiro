@@ -1,0 +1,292 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `index.html`, `package.json` and test tooling": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163590727
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163600198
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163631276
+      }
+    ],
+    "2.1 Implement `src/config.js` with `createConfig` and `CONFIG`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163591021
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163634699
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163714369
+      }
+    ],
+    "3.1 Implement `src/physics.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163591332
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163721340
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163780025
+      }
+    ],
+    "4.1 Implement `src/pool.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163591652
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163722187
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163780706
+      }
+    ],
+    "4.6 Implement `src/pipes.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163591820
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163788357
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163860874
+      }
+    ],
+    "5.1 Implement `src/clouds.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163591995
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163722754
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163781084
+      }
+    ],
+    "6.1 Implement `src/collision.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592132
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163788931
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163861224
+      }
+    ],
+    "6.3 Implement `src/score.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592255
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163723497
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163781858
+      }
+    ],
+    "6.7 Implement `src/view.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592422
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163724088
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163782172
+      }
+    ],
+    "7.1 Implement `src/world.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592553
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163867252
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163913093
+      }
+    ],
+    "8. Checkpoint - Pure core complete": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592681
+      },
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163917821
+      }
+    ],
+    "9.1 Implement `src/storage.js` (`ScoreStore`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592815
+      }
+    ],
+    "9.4 Implement `src/audio.js` (`AudioPlayer`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163592950
+      }
+    ],
+    "9.5 Implement `src/assets.js` (`loadAssets`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593205
+      }
+    ],
+    "9.7 Implement `src/perf.js` (`FrameStats`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593336
+      }
+    ],
+    "10.1 Implement `src/sprites.js` (`SpriteCache`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593453
+      }
+    ],
+    "10.2 Implement `src/renderer.js` (`Renderer`)": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593582
+      }
+    ],
+    "11.1 Implement `src/main.js`": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593715
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163593889
+      }
+    ],
+    "1. Set up project scaffold": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163631430
+      }
+    ],
+    "2. Implement central configuration": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163715398
+      }
+    ],
+    "3. Implement ghost physics": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163780313
+      }
+    ],
+    "5. Implement clouds": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163781428
+      }
+    ],
+    "4. Implement pools and pipes": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163861011
+      }
+    ],
+    "6. Implement collision, score helpers and view scaling": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163861386
+      }
+    ],
+    "7. Implement world state machine": [
+      {
+        "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
+        "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
+        "timestamp": 1795163913363
+      }
+    ]
+  }
+}
