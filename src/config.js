@@ -64,6 +64,10 @@
         heightMax: 48,
         cornerRadius: 14
       },
+      units: {
+        msPerSecond: 1000,
+        halfTurnDeg: 180
+      },
       round: {
         restartLockMs: 500
       },
@@ -105,7 +109,8 @@
         strokeCount: 220,
         strokeLengthMin: 6,
         strokeLengthMax: 18,
-        strokeWidth: 1
+        strokeWidth: 1,
+        seedsPerStroke: 4
       },
       perf: {
         targetFps: 60,
@@ -202,7 +207,7 @@
     c.canvas.aspect = c.canvas.width / c.canvas.height;
     c.ghost.startX = Math.round(c.canvas.width * c.ghost.startXRatio);
     c.ghost.startY = Math.round(c.canvas.height * c.ghost.startYRatio);
-    c.perf.frameBudgetMs = 1000 / c.perf.targetFps;
+    c.perf.frameBudgetMs = c.units.msPerSecond / c.perf.targetFps;
     if (c.perf.pipePool.capacity === null) {
       c.perf.pipePool.capacity =
         Math.ceil((c.canvas.width + c.pipes.width) / c.pipes.spacing) + c.perf.pipePool.margin;
