@@ -181,6 +181,16 @@
         "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
         "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
         "timestamp": 1795163917821
+      },
+      {
+        "executionId": "a8cc6f15-7e7c-452a-905e-710fc462fca8",
+        "chatSessionId": "sess_a17debec-b101-4736-b540-6f8726205e6f",
+        "timestamp": 1795164472536
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164691401
       }
     ],
     "9.1 Implement `src/storage.js` (`ScoreStore`)": [
@@ -286,6 +296,290 @@
         "executionId": "fa3d6eb4-242d-4ce6-ae67-089c8cb13bb6",
         "chatSessionId": "sess_d83f6df0-0365-4c89-8607-982c5080c52f",
         "timestamp": 1795163913363
+      }
+    ],
+    "2.2 Write unit tests for config": [
+      {
+        "executionId": "a8cc6f15-7e7c-452a-905e-710fc462fca8",
+        "chatSessionId": "sess_a17debec-b101-4736-b540-6f8726205e6f",
+        "timestamp": 1795164472846
+      },
+      {
+        "executionId": "a8cc6f15-7e7c-452a-905e-710fc462fca8",
+        "chatSessionId": "sess_a17debec-b101-4736-b540-6f8726205e6f",
+        "timestamp": 1795164517293
+      }
+    ],
+    "3.2 Write property test for frame time cap": [
+      {
+        "executionId": "bbe06c04-211a-4772-9002-55b9cbc3fd66",
+        "chatSessionId": "sess_7496160a-e0c7-4c7b-b085-5d2d068f6900",
+        "timestamp": 1795164527590
+      },
+      {
+        "executionId": "7673af6d-fc4d-4d23-8a71-d39fc53a5fa6",
+        "chatSessionId": "sess_d10199ae-f379-417f-a578-e196eb8b4344",
+        "timestamp": 1795164563439
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164683539
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164702522
+      }
+    ],
+    "3.3 Write property test for ghost physics step": [
+      {
+        "executionId": "7673af6d-fc4d-4d23-8a71-d39fc53a5fa6",
+        "chatSessionId": "sess_d10199ae-f379-417f-a578-e196eb8b4344",
+        "timestamp": 1795164563794
+      },
+      {
+        "executionId": "7673af6d-fc4d-4d23-8a71-d39fc53a5fa6",
+        "chatSessionId": "sess_d10199ae-f379-417f-a578-e196eb8b4344",
+        "timestamp": 1795164592213
+      }
+    ],
+    "3.4 Write property test for frame-rate independence": [
+      {
+        "executionId": "a5b3567b-b8b9-41c5-a7bd-dc57761ea7e6",
+        "chatSessionId": "sess_ee560f4a-c542-4dd4-91bc-2f8b3a70b383",
+        "timestamp": 1795164600519
+      },
+      {
+        "executionId": "05fa4bdc-cb75-45e1-9894-1c0d22239992",
+        "chatSessionId": "sess_fff0664c-43e8-4528-81a2-d5ba3c5724e7",
+        "timestamp": 1795164642930
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164683835
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164703059
+      }
+    ],
+    "3.5 Write property test for rotation mapping": [
+      {
+        "executionId": "05fa4bdc-cb75-45e1-9894-1c0d22239992",
+        "chatSessionId": "sess_fff0664c-43e8-4528-81a2-d5ba3c5724e7",
+        "timestamp": 1795164643313
+      },
+      {
+        "executionId": "05fa4bdc-cb75-45e1-9894-1c0d22239992",
+        "chatSessionId": "sess_fff0664c-43e8-4528-81a2-d5ba3c5724e7",
+        "timestamp": 1795164671850
+      }
+    ],
+    "4.2 Write property test for pool capacity": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164684212
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164703460
+      }
+    ],
+    "4.3 Write property test for distinct live pipes": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164684572
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164703846
+      }
+    ],
+    "4.4 Write property test for released pipe reset": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164685042
+      },
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164704385
+      }
+    ],
+    "4.5 Write unit tests for pool exhaustion and event buffer": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164685352
+      }
+    ],
+    "4.7 Write property test for pipe scrolling and removal": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164685713
+      }
+    ],
+    "4.8 Write property test for pipe spawn spacing": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164686097
+      }
+    ],
+    "4.9 Write property test for gap placement": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164686396
+      }
+    ],
+    "5.2 Write property test for cloud generation": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164686740
+      }
+    ],
+    "5.3 Write property test for cloud movement and wrap": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164687092
+      }
+    ],
+    "6.2 Write property test for collision predicate": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164687384
+      }
+    ],
+    "6.4 Write property test for high score tracking": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164687755
+      }
+    ],
+    "6.5 Write property test for high score parsing": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164688088
+      }
+    ],
+    "6.6 Write property test for score display format": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164688354
+      }
+    ],
+    "6.8 Write property test for canvas scaling": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164688710
+      }
+    ],
+    "7.2 Write property test for frozen non-playing worlds": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164689043
+      }
+    ],
+    "7.3 Write property test for the input state machine": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164689379
+      }
+    ],
+    "7.4 Write property test for scoring": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164689759
+      }
+    ],
+    "7.5 Write property test for pooled simulation equivalence": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164690074
+      }
+    ],
+    "7.6 Write property test for round reset": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164690377
+      }
+    ],
+    "7.7 Write unit tests for world behavior": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164691098
+      }
+    ],
+    "9.2 Write property test for high score round trip": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164692118
+      }
+    ],
+    "9.3 Write property test for storage failure": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164692385
+      }
+    ],
+    "9.6 Write unit tests for audio and asset loading": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164692800
+      }
+    ],
+    "9.8 Write unit tests for `FrameStats`": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164693131
+      }
+    ],
+    "10.3 Write unit tests for sprite cache and renderer": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164693534
+      }
+    ],
+    "11.2 Write unit and smoke tests for main wiring": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164693970
+      }
+    ],
+    "11.3 Write static source checks": [
+      {
+        "executionId": "1075e415-7848-4ffe-a83a-c169e390cc94",
+        "chatSessionId": "sess_052215df-5f5f-4166-a9d9-8c3dd892521b",
+        "timestamp": 1795164694356
       }
     ]
   }
