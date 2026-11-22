@@ -21,8 +21,9 @@
     return n;
   }
 
-  function formatScore(score, high) {
-    return "Score: " + score + " | High: " + high;
+  // Labels come from cfg.texts, so the display language is set in config.js.
+  function formatScore(cfg, score, high) {
+    return cfg.texts.scoreLabel + score + cfg.texts.highLabel + high;
   }
 
   // min(max(score, high), cfg.score.highMax)

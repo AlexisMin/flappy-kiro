@@ -219,7 +219,7 @@
     ctx.font = cfg.fonts.score;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(score.formatScore(world.score, world.high), w / 2, groundTop + cfg.canvas.groundHeight / 2);
+    ctx.fillText(score.formatScore(cfg, world.score, world.high), w / 2, groundTop + cfg.canvas.groundHeight / 2);
 
     if (world.state === READY || world.state === GAME_OVER) {
       var midX = w / 2;

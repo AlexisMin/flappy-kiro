@@ -229,7 +229,7 @@
     ctx.font = cfg.fonts.score;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(FlappyKiro.formatScore(score, high), cfg.canvas.width / 2, cfg.canvas.groundHeight / 2);
+    ctx.fillText(FlappyKiro.formatScore(cfg, score, high), cfg.canvas.width / 2, cfg.canvas.groundHeight / 2);
     this._lastScore = score;
     this._lastHigh = high;
   };

@@ -95,14 +95,18 @@
         overlayShadow: "#00000066"
       },
       fonts: {
-        score: "bold 20px sans-serif",
-        overlayTitle: "bold 40px sans-serif",
-        overlayPrompt: "18px sans-serif"
+        score: "bold 20px 'Myanmar Text', 'Noto Sans Myanmar', Padauk, sans-serif",
+        overlayTitle: "bold 40px 'Myanmar Text', 'Noto Sans Myanmar', Padauk, sans-serif",
+        overlayPrompt: "18px 'Myanmar Text', 'Noto Sans Myanmar', Padauk, sans-serif"
       },
       texts: {
-        readyPrompt: "Press Space, click or tap to start",
-        gameOverTitle: "Game Over",
-        restartPrompt: "Press Space, click or tap to restart"
+        // Burmese (Myanmar) texts. English: "Press Space, click or tap to start",
+        // "Game Over", "Press Space, click or tap to restart", "Score: ", " | High: ".
+        readyPrompt: "စတင်ရန် Space ကိုနှိပ်ပါ သို့မဟုတ် တို့ပါ",
+        gameOverTitle: "ဂိမ်းပြီးပါပြီ",
+        restartPrompt: "ပြန်ကစားရန် Space ကိုနှိပ်ပါ သို့မဟုတ် တို့ပါ",
+        scoreLabel: "ရမှတ်: ",
+        highLabel: " | အမြင့်ဆုံး: "
       },
       texture: {
         seed: 1337,
