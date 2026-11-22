@@ -122,7 +122,11 @@ function snapshotWorld(w) {
     gameOverAt: w.gameOverAt,
     ghost: { x: w.ghost.x, y: w.ghost.y, vy: w.ghost.vy },
     events: w.events.items.slice(0, w.events.count),
-    pipes
+    pipes,
+    // No coin RNG is passed, so the coin fields must stay at their initial values.
+    coinCount: w.coinCount,
+    coinTotal: w.coinTotal,
+    liveCoins: w.coins.active
   };
 }
 
@@ -134,7 +138,10 @@ function snapshotRef(r) {
     gameOverAt: r.gameOverAt,
     ghost: { x: r.ghost.x, y: r.ghost.y, vy: r.ghost.vy },
     events: r.events.slice(),
-    pipes: r.pipes.map((p) => ({ x: p.x, gapTop: p.gapTop, passed: p.passed }))
+    pipes: r.pipes.map((p) => ({ x: p.x, gapTop: p.gapTop, passed: p.passed })),
+    coinCount: 0,
+    coinTotal: 0,
+    liveCoins: 0
   };
 }
 

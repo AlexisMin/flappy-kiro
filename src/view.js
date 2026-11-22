@@ -24,7 +24,18 @@
     return r > max ? max : r;
   }
 
-  var api = { fitCanvas: fitCanvas, pixelRatioFor: pixelRatioFor };
+  // Client position -> logical canvas coordinates, written into caller-owned out.
+  // @hot
+  function toLogical(cfg, rect, clientX, clientY, out) {
+    var sx = rect.width / cfg.canvas.width;
+    var sy = rect.height / cfg.canvas.height;
+    out.x = (clientX - rect.left) / sx;
+    out.y = (clientY - rect.top) / sy;
+    return out;
+  }
+
+  var api = { fitCanvas: fitCanvas, pixelRatioFor: pixelRatioFor, toLogical: toLogical };
+  FlappyKiro.toLogical = toLogical;
   FlappyKiro.fitCanvas = fitCanvas;
   FlappyKiro.pixelRatioFor = pixelRatioFor;
 

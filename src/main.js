@@ -8,7 +8,10 @@
  * deps: { cfg, rng, world, worldApi: {step, handleInput}, store, audio, cache, renderer,
  *         assetsRef, canvas, ctx, win: {innerWidth, innerHeight, devicePixelRatio},
  *         fitCanvas, pixelRatioFor, requestFrame, onError,
- *         stats (optional FrameStats), statsApi (optional {record}) }
+ *         stats (optional FrameStats), statsApi (optional {record}),
+ *         optional menu/coins mode: ui, uiApi {press, key, toMenu, toRound, selectLanguage, gameState?},
+ *         coinStore, langStore, coinRng, toLogical; worldApi.resetWorld. Without `ui` the game runs in
+ *         legacy mode (always the Round, no coins). (Req 3.1, 3.6, 3.11, 4.x, 8.3, 8.4, 10.x, 11.x) }
  */
 (function (root) {
   "use strict";
@@ -16,6 +19,18 @@
   var FlappyKiro = root.FlappyKiro || (root.FlappyKiro = {});
 
   var KEY_SPACE = "Space";
+  var KEY_ESCAPE = "Escape";
+  var KEY_ENTER = "Enter";
+  var KEY_UP = "ArrowUp";
+  var KEY_DOWN = "ArrowDown";
+  var PREVENT_DEFAULT_KEYS = [KEY_SPACE, KEY_ENTER, KEY_UP, KEY_DOWN];
+  var HANDLED_KEYS = [KEY_SPACE, KEY_ESCAPE, KEY_ENTER, KEY_UP, KEY_DOWN];
+  var ACTION_PASS = "pass";
+  var ACTION_PLAY = "play";
+  var ACTION_QUIT_ROUND = "quitRound";
+  var ACTION_LANGUAGE = "language";
+  var SCREEN_ROUND = "Round";
+  var STATE_PLAYING = "Playing";
   var EVENT_FLAP = "flap";
   var EVENT_GAME_OVER = "gameOver";
   var EVENT_RESET = "reset";
@@ -36,6 +51,13 @@
     var rng = deps.rng;
     var stats = deps.stats || null;
     var statsApi = deps.statsApi || null;
+    var ui = deps.ui || null;
+    var uiApi = deps.uiApi || null;
+    var coinStore = deps.coinStore || null;
+    var langStore = deps.langStore || null;
+    var coinRng = deps.coinRng;
+    var toLogical = deps.toLogical;
+    var point = { x: 0, y: 0 };
 
     var last = null;
     var resizePending = false;
@@ -71,6 +93,9 @@
         } else if (name === EVENT_GAME_OVER) {
           audio.playGameOver();
           store.save(world.high);
+          if (coinStore !== null) {
+            coinStore.save(world.coinTotal);
+          }
         } else if (name === EVENT_RESET) {
           cache.setClouds(world.clouds);
         }
@@ -79,8 +104,62 @@
 
     // One call per physical input (Space keydown or canvas pointerdown).
     function input(nowMs) {
-      worldApi.handleInput(cfg, world, nowMs, rng);
+      worldApi.handleInput(cfg, world, nowMs, rng, coinRng);
       handleEvents();
+    }
+
+    // Round reset shared by Play and Quit: world back to Ready, clouds rebuilt, no events left.
+    function resetRound() {
+      worldApi.resetWorld(cfg, world, rng);
+      world.events.count = 0;
+      cache.setClouds(world.clouds);
+    }
+
+    // Quit_Button / Escape: persist only a round in progress, then go to the Menu without a sound.
+    function quit() {
+      if (world.state === STATE_PLAYING) {
+        store.save(world.high);
+        if (coinStore !== null) {
+          coinStore.save(world.coinTotal);
+        }
+      }
+      resetRound();
+      uiApi.toMenu(ui);
+    }
+
+    function apply(action, nowMs) {
+      if (action === ACTION_PASS) {
+        input(nowMs);
+      } else if (action === ACTION_PLAY) {
+        resetRound();
+        uiApi.toRound(ui);
+      } else if (action === ACTION_QUIT_ROUND) {
+        quit();
+      } else if (action === ACTION_LANGUAGE) {
+        langStore.select(ui.lang);
+        cache.setLanguage(ui.lang);
+      }
+    }
+
+    function routeState() {
+      return uiApi.gameState ? uiApi.gameState(ui, world.state) : world.state;
+    }
+
+    // One pointer press: client coordinates -> logical, routed through the UI, then applied.
+    function press(rect, clientX, clientY, nowMs) {
+      if (resizePending) {
+        resizePending = false;
+        applyResize();
+      }
+      toLogical(cfg, rect, clientX, clientY, point);
+      apply(uiApi.press(cfg, ui, routeState(), point.x, point.y, nowMs), nowMs);
+    }
+
+    function keydown(code, repeat, nowMs) {
+      if (repeat) {
+        return;
+      }
+      apply(uiApi.key(cfg, ui, routeState(), code, nowMs), nowMs);
     }
 
     // @hot
@@ -95,9 +174,11 @@
           statsApi.record(stats, ts - last);
         }
         last = ts;
-        worldApi.step(cfg, world, dt, ts, rng);
-        handleEvents();
-        renderer.draw(world);
+        if (ui === null || ui.screen === SCREEN_ROUND) {
+          worldApi.step(cfg, world, dt, ts, rng, coinRng);
+          handleEvents();
+        }
+        renderer.draw(world, ui, ts);
       } catch (err) {
         deps.onError(err);
       }
@@ -136,6 +217,9 @@
     return {
       tick: tick,
       input: input,
+      press: press,
+      keydown: keydown,
+      quit: quit,
       requestResize: requestResize,
       resetClock: resetClock,
       setAssets: setAssets,
@@ -155,11 +239,20 @@
     var store = new FlappyKiro.ScoreStore(cfg, function () {
       return win.localStorage;
     });
-    var world = FlappyKiro.createWorld(cfg, rng, store.load());
+    var coinRng = Math.random;
+    var provider = function () {
+      return win.localStorage;
+    };
+    var coinStore = new FlappyKiro.CoinStore(cfg, provider);
+    var langStore = new FlappyKiro.LanguageStore(cfg, provider);
+    var lang = langStore.load(win.navigator ? win.navigator.languages : undefined);
+    var world = FlappyKiro.createWorld(cfg, rng, store.load(), coinStore.load());
+    var ui = FlappyKiro.ui.createUi(cfg, lang);
     var assetsRef = { ghost: null, jump: null, over: null };
     var audio = new FlappyKiro.AudioPlayer(null, null);
     var ratio = FlappyKiro.pixelRatioFor(cfg, win.devicePixelRatio);
     var cache = new FlappyKiro.SpriteCache(cfg, undefined, ratio);
+    cache.setLanguage(lang);
     var renderer = new FlappyKiro.Renderer(cfg, ctx, cache, assetsRef);
     var stats = cfg.perf.devStats.enabled ? FlappyKiro.FrameStats.createFrameStats(cfg) : null;
 
@@ -167,7 +260,17 @@
       cfg: cfg,
       rng: rng,
       world: world,
-      worldApi: { step: FlappyKiro.step, handleInput: FlappyKiro.handleInput },
+      worldApi: {
+        step: FlappyKiro.step,
+        handleInput: FlappyKiro.handleInput,
+        resetWorld: FlappyKiro.resetWorld
+      },
+      ui: ui,
+      uiApi: FlappyKiro.ui,
+      coinStore: coinStore,
+      langStore: langStore,
+      coinRng: coinRng,
+      toLogical: FlappyKiro.toLogical,
       store: store,
       audio: audio,
       cache: cache,
@@ -189,16 +292,16 @@
     });
 
     win.addEventListener("keydown", function (e) {
-      if (e.code !== KEY_SPACE) {
+      if (HANDLED_KEYS.indexOf(e.code) === -1) {
         return;
       }
-      e.preventDefault();
-      if (!e.repeat) {
-        game.input(e.timeStamp);
+      if (PREVENT_DEFAULT_KEYS.indexOf(e.code) !== -1) {
+        e.preventDefault();
       }
+      game.keydown(e.code, e.repeat, e.timeStamp);
     });
     canvas.addEventListener("pointerdown", function (e) {
-      game.input(e.timeStamp);
+      game.press(canvas.getBoundingClientRect(), e.clientX, e.clientY, e.timeStamp);
     });
     win.addEventListener("resize", game.requestResize);
     doc.addEventListener("visibilitychange", function () {

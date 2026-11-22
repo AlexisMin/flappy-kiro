@@ -29,6 +29,13 @@ function snapshot(world) {
     },
     clouds: { count: world.clouds.count, items: world.clouds.items.slice(0, world.clouds.count).map((c) => ({ ...c })) },
     // box is collision scratch space, rewritten on every check; not round state.
+    coins: {
+      capacity: world.coins.capacity,
+      active: world.coins.active,
+      items: world.coins.items.map((c) => ({ ...c }))
+    },
+    coinCount: world.coinCount,
+    coinTotal: world.coinTotal,
     score: world.score,
     high: world.high,
     gameOverAt: world.gameOverAt

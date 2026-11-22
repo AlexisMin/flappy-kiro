@@ -32,15 +32,39 @@
     return best < cfg.score.highMax ? best : cfg.score.highMax;
   }
 
+  // Non-negative safe integer -> String(v), anything else -> "0".
+  function displayNumber(v) {
+    if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0) {
+      return "0";
+    }
+    return String(v);
+  }
+
+  // Canonical base-10 integer string in [0, cfg.coins.totalMax] -> Number, else 0.
+  function parseCoinTotal(cfg, str) {
+    if (typeof str !== "string" || !CANONICAL_INT.test(str)) {
+      return 0;
+    }
+    var n = Number(str);
+    if (!(n <= cfg.coins.totalMax)) {
+      return 0;
+    }
+    return n;
+  }
+
   FlappyKiro.parseHighScore = parseHighScore;
   FlappyKiro.formatScore = formatScore;
   FlappyKiro.updateHigh = updateHigh;
+  FlappyKiro.displayNumber = displayNumber;
+  FlappyKiro.parseCoinTotal = parseCoinTotal;
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       parseHighScore: parseHighScore,
       formatScore: formatScore,
-      updateHigh: updateHigh
+      updateHigh: updateHigh,
+      displayNumber: displayNumber,
+      parseCoinTotal: parseCoinTotal
     };
   }
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this);

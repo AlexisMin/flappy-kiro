@@ -20,12 +20,65 @@
 
   var READY = "Ready";
   var GAME_OVER = "GameOver";
+  var MENU = "Menu";
+  var INSTRUCTIONS = "Instructions";
   var FULL_TURN = 2 * Math.PI;
+
+  // Button ids (keys of cfg.ui.layout.rects and of sprites.buttons) and focus positions on each screen.
+  var ID_PLAY = "play";
+  var ID_INSTRUCTIONS = "instructions";
+  var ID_QUIT = "quit";
+  var ID_BACK = "back";
+  var ID_QUIT_ROUND = "quitRound";
+  var ID_SELECTOR = "selector";
+  var ID_LIST_FIRST = "lang0";
+  var FOCUS_PLAY = 0;
+  var FOCUS_INSTRUCTIONS = 1;
+  var FOCUS_QUIT = 2;
+  var FOCUS_BACK = 0;
+
+  // Label keys for the direct-draw fallback.
+  var LABEL_KEYS = {
+    play: "menuPlay",
+    instructions: "menuInstructions",
+    quit: "menuQuit",
+    back: "instructionsBack",
+    quitRound: "menuQuit"
+  };
+  var INSTRUCTION_KEYS = ["instructionsTitle", "instrFlap", "instrScore", "instrCrash", "instrCoins", "instrMenu"];
+
+  // The i18n module may load after this file in the browser, so it is resolved when first needed.
+  function i18nApi() {
+    return hasRequire ? require("./i18n.js") : FlappyKiro.i18n;
+  }
 
   // @hot
   // Destination coordinate: rounded when snapping, otherwise unchanged. Never written back to the world.
   function px(snap, v) {
     return snap ? Math.round(v) : v;
+  }
+
+  // @hot
+  // Blits a sprite at the rectangle's position and size.
+  function blitRect(ctx, surface, r) {
+    ctx.drawImage(surface, r.x, r.y, r.w, r.h);
+  }
+
+  // @hot
+  // Blits a Menu_Button sprite, in its focus variant when `focused`.
+  function drawButton(sprites, ctx, rects, id, focused) {
+    var pair = sprites.buttons[id];
+    blitRect(ctx, focused ? pair.focused : pair.normal, rects[id]);
+  }
+
+  // @hot
+  // Selector, then the language list when open.
+  function drawSelector(cfg, sprites, ctx, rects, ui) {
+    blitRect(ctx, sprites.selector, rects[ID_SELECTOR]);
+    if (ui.listOpen) {
+      var first = rects[ID_LIST_FIRST];
+      ctx.drawImage(sprites.langList, first.x, first.y, first.w, cfg.ui.layout.listOrder.length * first.h);
+    }
   }
 
   function Renderer(cfg, ctx, spriteCache, assetsRef) {
@@ -42,13 +95,17 @@
   };
 
   // @hot
-  Renderer.prototype.draw = function (world) {
+  Renderer.prototype.draw = function (world, ui, nowMs) {
     var cache = this.cache;
     var sprites = cache.sprites;
     if (sprites.background === null) {
-      this._drawDirect(world);
+      this._drawDirect(world, ui, nowMs);
       return;
     }
+    var shell = ui ? ui.screen : null;
+    var onMenu = shell === MENU;
+    var onInstructions = shell === INSTRUCTIONS;
+    var rects = ui ? this.cfg.ui.layout.rects : null;
     var cfg = this.cfg;
     var ctx = this.ctx;
     var snap = this.snap;
@@ -101,6 +158,19 @@
       ctx.drawImage(cap, capX, capTop + gapH, capW, capH);
     }
 
+    // 3c. Coins: in front of pipes and clouds, behind the Ghost; nothing when none are live.
+    var coinSet = world.coins;
+    if (coinSet && coinSet.active > 0) {
+      var coinR = cfg.coins.radius;
+      var coinSlots = coinSet.items;
+      for (i = 0; i < coinSet.capacity; i++) {
+        var coin = coinSlots[i];
+        if (coin.live) {
+          ctx.drawImage(sprites.coin, px(snap, coin.x - coinR), px(snap, coin.y - coinR), 2 * coinR, 2 * coinR);
+        }
+      }
+    }
+
     // 4. Ghost: one setTransform before and one after the blit.
     var ghost = world.ghost;
     var gw = cfg.ghost.width;
@@ -114,15 +184,48 @@
     ctx.drawImage(sprites.ghost, -gw / 2, -gh / 2, gw, gh);
     ctx.setTransform(pr, 0, 0, pr, 0, 0);
 
-    // 5. Score layer (ground bar plus score text).
-    ctx.drawImage(cache.scoreLayer(world.score, world.high), 0, groundTop, cfg.canvas.width, cfg.canvas.groundHeight);
+    // 5. Ground area: score layer in a round, stats layer on the Menu, plain ground on Instructions.
+    var groundSurface;
+    if (onMenu) {
+      groundSurface = cache.menuLayer(world.high, world.coinTotal);
+    } else if (onInstructions) {
+      groundSurface = sprites.ground;
+    } else if (ui) {
+      groundSurface = cache.scoreLayer(world.score, world.high, world.coinCount);
+    } else {
+      groundSurface = cache.scoreLayer(world.score, world.high);
+    }
+    ctx.drawImage(groundSurface, 0, groundTop, cfg.canvas.width, cfg.canvas.groundHeight);
 
-    // 6. Overlay.
-    var state = world.state;
-    if (state === READY) {
-      ctx.drawImage(sprites.readyOverlay, 0, 0, cfg.canvas.width, cfg.canvas.height);
-    } else if (state === GAME_OVER) {
-      ctx.drawImage(sprites.gameOverOverlay, 0, 0, cfg.canvas.width, cfg.canvas.height);
+    // 6. Screen content.
+    if (onMenu) {
+      var focus = ui.focus;
+      drawButton(sprites, ctx, rects, ID_PLAY, focus === FOCUS_PLAY);
+      drawButton(sprites, ctx, rects, ID_INSTRUCTIONS, focus === FOCUS_INSTRUCTIONS);
+      drawButton(sprites, ctx, rects, ID_QUIT, focus === FOCUS_QUIT);
+      drawSelector(cfg, sprites, ctx, rects, ui);
+      if (nowMs < ui.goodbyeUntil) {
+        var quitRect = rects[ID_QUIT];
+        ctx.drawImage(sprites.goodbye, 0, quitRect.y + quitRect.h + cfg.ui.button.gap, cfg.canvas.width,
+          cfg.i18n.fontRoles.button.size + 2 * cfg.ui.lineGap);
+      }
+    } else if (onInstructions) {
+      ctx.drawImage(sprites.instructions, 0, 0, cfg.canvas.width, cfg.canvas.height);
+      drawButton(sprites, ctx, rects, ID_BACK, ui.focus === FOCUS_BACK);
+      drawSelector(cfg, sprites, ctx, rects, ui);
+    } else {
+      var state = world.state;
+      if (state === READY) {
+        ctx.drawImage(sprites.readyOverlay, 0, 0, cfg.canvas.width, cfg.canvas.height);
+      } else if (state === GAME_OVER) {
+        ctx.drawImage(sprites.gameOverOverlay, 0, 0, cfg.canvas.width, cfg.canvas.height);
+        if (ui) {
+          ctx.drawImage(cache.gameOverLayer(world.coinCount, world.coinTotal), 0, 0, cfg.canvas.width, cfg.canvas.height);
+        }
+      }
+      if (ui && state !== "Playing") {
+        drawButton(sprites, ctx, rects, ID_QUIT_ROUND, false);
+      }
     }
 
     // 7. Dev stats, only when enabled.
@@ -143,7 +246,7 @@
   };
 
   // Fallback when no offscreen surface exists: same shapes, colours and sizes, painted every frame.
-  Renderer.prototype._drawDirect = function (world) {
+  Renderer.prototype._drawDirect = function (world, ui, nowMs) {
     var cfg = this.cfg;
     var ctx = this.ctx;
     var colors = cfg.colors;
@@ -187,6 +290,22 @@
       ctx.fillRect(capX, capTop + gapH, pipeW + 2 * overhang, capH);
     }
 
+    var coinSet = world.coins;
+    if (coinSet && coinSet.active > 0) {
+      ctx.fillStyle = colors.coinFill;
+      ctx.strokeStyle = colors.coinOutline;
+      ctx.lineWidth = cfg.coins.outlineWidth;
+      for (i = 0; i < coinSet.capacity; i++) {
+        var coin = coinSet.items[i];
+        if (coin.live) {
+          ctx.beginPath();
+          ctx.arc(px(snap, coin.x), px(snap, coin.y), cfg.coins.radius, 0, FULL_TURN);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+    }
+
     var ghost = world.ghost;
     var gw = cfg.ghost.width;
     var gh = cfg.ghost.height;
@@ -219,6 +338,13 @@
     ctx.font = cfg.fonts.score;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    if (ui) {
+      this._drawDirectScreens(world, ui, nowMs);
+      if (cfg.perf.devStats.enabled && this.stats !== null) {
+        this._drawDevStats(world);
+      }
+      return;
+    }
     ctx.fillText(score.formatScore(cfg, world.score, world.high), w / 2, groundTop + cfg.canvas.groundHeight / 2);
 
     if (world.state === READY || world.state === GAME_OVER) {
@@ -238,6 +364,117 @@
 
     if (cfg.perf.devStats.enabled && this.stats !== null) {
       this._drawDevStats(world);
+    }
+  };
+
+  // Fallback text: current language, role font, centred at (x, y).
+  Renderer.prototype._directText = function (ui, role, key, x, y) {
+    var cfg = this.cfg;
+    var api = i18nApi();
+    this.ctx.font = api.fontFor(cfg, ui.lang, role);
+    this.ctx.fillText(api.text(cfg, ui.lang, key), x, y);
+  };
+
+  Renderer.prototype._directButton = function (ui, id, focused) {
+    var cfg = this.cfg;
+    var ctx = this.ctx;
+    var r = cfg.ui.layout.rects[id];
+    var border = focused ? cfg.ui.button.focusWidth : cfg.ui.button.borderWidth;
+    ctx.fillStyle = focused ? cfg.colors.buttonFocus : cfg.colors.buttonBorder;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.fillStyle = cfg.colors.buttonFill;
+    ctx.fillRect(r.x + border, r.y + border, r.w - 2 * border, r.h - 2 * border);
+    ctx.fillStyle = cfg.colors.buttonText;
+    this._directText(ui, "button", LABEL_KEYS[id], r.x + r.w / 2, r.y + r.h / 2);
+  };
+
+  Renderer.prototype._directSelector = function (ui) {
+    var cfg = this.cfg;
+    var ctx = this.ctx;
+    var api = i18nApi();
+    var rects = cfg.ui.layout.rects;
+    var r = rects[ID_SELECTOR];
+    ctx.fillStyle = cfg.colors.selectorFill;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.fillStyle = cfg.colors.selectorText;
+    ctx.font = api.fontFor(cfg, ui.lang, "selector");
+    ctx.fillText(api.nativeName(cfg, ui.lang), r.x + r.w / 2, r.y + r.h / 2);
+    if (!ui.listOpen) {
+      return;
+    }
+    var order = cfg.ui.layout.listOrder;
+    for (var i = 0; i < order.length; i++) {
+      var row = rects[order[i]];
+      var code = cfg.i18n.languages[i];
+      ctx.fillStyle = cfg.colors.listFill;
+      ctx.fillRect(row.x, row.y, row.w, row.h);
+      if (code === ui.lang) {
+        ctx.fillStyle = cfg.colors.listMark;
+        ctx.fillRect(row.x, row.y, cfg.ui.button.focusWidth * 2, row.h);
+      }
+      ctx.fillStyle = cfg.colors.selectorText;
+      ctx.font = api.fontFor(cfg, code, "selector");
+      ctx.fillText(api.nativeName(cfg, code), row.x + row.w / 2, row.y + row.h / 2);
+    }
+  };
+
+  // Fallback for the Menu, Instructions, Ready, Playing and GameOver content with plain canvas calls.
+  Renderer.prototype._drawDirectScreens = function (world, ui, nowMs) {
+    var cfg = this.cfg;
+    var ctx = this.ctx;
+    var colors = cfg.colors;
+    var api = i18nApi();
+    var w = cfg.canvas.width;
+    var groundTop = cfg.canvas.groundTop;
+    var midY = groundTop / 2;
+    var barY = groundTop + cfg.canvas.groundHeight / 2;
+    var lang = ui.lang;
+    var rects = cfg.ui.layout.rects;
+    var focus = ui.focus;
+    var i;
+    ctx.fillStyle = colors.scoreText;
+    if (ui.screen === MENU) {
+      ctx.font = api.fontFor(cfg, lang, "score");
+      ctx.fillText(api.text(cfg, lang, "coinTotalLabel") + score.displayNumber(world.coinTotal), w / 2, barY);
+      this._directButton(ui, ID_PLAY, focus === FOCUS_PLAY);
+      this._directButton(ui, ID_INSTRUCTIONS, focus === FOCUS_INSTRUCTIONS);
+      this._directButton(ui, ID_QUIT, focus === FOCUS_QUIT);
+      this._directSelector(ui);
+      if (nowMs < ui.goodbyeUntil) {
+        ctx.fillStyle = colors.goodbyeText;
+        this._directText(ui, "button", "goodbye", w / 2, rects[ID_QUIT].y + rects[ID_QUIT].h + cfg.ui.button.gap);
+      }
+      return;
+    }
+    if (ui.screen === INSTRUCTIONS) {
+      ctx.fillStyle = colors.panel;
+      ctx.fillRect(0, 0, w, groundTop);
+      ctx.fillStyle = colors.overlayText;
+      var rowH = cfg.i18n.fontRoles.body.size + cfg.ui.lineGap;
+      for (i = 0; i < INSTRUCTION_KEYS.length; i++) {
+        this._directText(ui, i === 0 ? "heading" : "body", INSTRUCTION_KEYS[i], w / 2, cfg.ui.titleTop + i * rowH);
+      }
+      this._directButton(ui, ID_BACK, focus === FOCUS_BACK);
+      this._directSelector(ui);
+      return;
+    }
+    ctx.font = api.fontFor(cfg, lang, "score");
+    ctx.fillText(api.text(cfg, lang, "scoreLabel") + score.displayNumber(world.score) +
+      api.text(cfg, lang, "highLabel") + score.displayNumber(world.high) +
+      api.text(cfg, lang, "coinLabel") + score.displayNumber(world.coinCount), w / 2, barY);
+    var state = world.state;
+    ctx.fillStyle = colors.overlayText;
+    if (state === GAME_OVER) {
+      this._directText(ui, "heading", "gameOverTitle", w / 2, midY - cfg.ghost.height);
+      this._directText(ui, "body", "restartPrompt", w / 2, midY + cfg.ghost.height);
+      this._directText(ui, "body", "coinLabel", w / 2, midY + 2 * cfg.ghost.height);
+      ctx.fillText(score.displayNumber(world.coinCount) + " / " + score.displayNumber(world.coinTotal),
+        w / 2, midY + 2 * cfg.ghost.height + cfg.i18n.fontRoles.body.size);
+    } else if (state === READY) {
+      this._directText(ui, "body", "readyPrompt", w / 2, midY + cfg.ghost.height);
+    }
+    if (state !== "Playing") {
+      this._directButton(ui, ID_QUIT_ROUND, false);
     }
   };
 

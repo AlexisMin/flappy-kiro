@@ -85,7 +85,9 @@ function snapshot(w) {
     clouds: w.clouds,
     cloudItems: w.clouds.items.slice(),
     events: w.events,
-    eventItems: w.events.items
+    eventItems: w.events.items,
+    coins: w.coins,
+    coinItems: w.coins.items.slice()
   };
 }
 
@@ -105,6 +107,9 @@ test("no allocation: object identities stay stable over 10,000 steps and several
   assert.strictEqual(after.eventItems, before.eventItems);
   assert.strictEqual(w.pipes.items.length, before.pipeItems.length);
   assert.strictEqual(w.clouds.items.length, before.cloudItems.length);
+  assert.strictEqual(after.coins, before.coins);
+  assert.strictEqual(w.coins.items.length, before.coinItems.length);
+  before.coinItems.forEach((c, i) => assert.strictEqual(w.coins.items[i], c));
   before.pipeItems.forEach((p, i) => assert.strictEqual(w.pipes.items[i], p));
   before.cloudItems.forEach((c, i) => assert.strictEqual(w.clouds.items[i], c));
 });

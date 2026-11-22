@@ -226,3 +226,62 @@ test("hot-path scanner detects forbidden constructs (self-check)", () => {
   }
   assert.strictEqual(labels.filter((l) => l === "array literal").length, 1);
 });
+
+// ---- language-menu-coins additions (Requirements 6.6, 11.2, 11.5, 11.6) ----
+
+test("new source files are covered by the scans and their hot functions are checked", () => {
+  const files = srcFiles();
+  for (const f of ["coins.js", "i18n.js", "textfit.js", "ui.js"]) {
+    assert.ok(files.includes(f), `${f} is scanned`);
+  }
+  const hotIn = (f) => {
+    const raw = fs.readFileSync(path.join(SRC_DIR, f), "utf8");
+    return hotBodies(raw, scan(raw).code).length;
+  };
+  for (const f of ["coins.js", "ui.js", "sprites.js", "renderer.js", "world.js"]) {
+    assert.ok(hotIn(f) > 0, `${f} has // @hot functions that are checked`);
+  }
+});
+
+test("index.html loads every src/*.js with a classic script tag, dependencies first", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const tags = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]);
+  const order = [];
+  for (const attrs of tags) {
+    const src = /\bsrc\s*=\s*"src\/([^"]+\.js)"/.exec(attrs);
+    if (!src) continue;
+    assert.ok(!/\btype\s*=\s*["']?module/i.test(attrs), `${src[1]} must be a classic script`);
+    assert.ok(!/\b(async|defer)\b/.test(attrs), `${src[1]} must not be async/defer`);
+    order.push(src[1]);
+  }
+  assert.deepStrictEqual([...order].sort(), srcFiles(), "every src file loaded exactly once");
+
+  // Lazy lookups inside functions are resolved at call time, so script order does not matter.
+  const LAZY = new Set(["storage.js->i18n.js", "renderer.js->i18n.js"]);
+  const problems = [];
+  for (const file of srcFiles()) {
+    const raw = fs.readFileSync(path.join(SRC_DIR, file), "utf8");
+    const noComments = raw.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    for (const m of noComments.matchAll(/require\(\s*"\.\/([\w-]+\.js)"\s*\)/g)) {
+      const dep = m[1];
+      if (LAZY.has(`${file}->${dep}`)) continue;
+      if (order.indexOf(dep) === -1 || order.indexOf(dep) >= order.indexOf(file)) {
+        problems.push(`${file} depends on ${dep}, which is not loaded before it`);
+      }
+    }
+  }
+  assert.deepStrictEqual(problems, []);
+});
+
+test("no source file uses ES module syntax or fetch", () => {
+  const problems = [];
+  for (const file of srcFiles()) {
+    const { code } = scan(fs.readFileSync(path.join(SRC_DIR, file), "utf8"));
+    code.split("\n").forEach((line, idx) => {
+      if (/^\s*(import|export)\b/.test(line)) problems.push(`${file}:${idx + 1}: import/export statement`);
+      if (/\bimport\s*\(/.test(line)) problems.push(`${file}:${idx + 1}: dynamic import`);
+      if (/\bfetch\b/.test(line)) problems.push(`${file}:${idx + 1}: fetch`);
+    });
+  }
+  assert.deepStrictEqual(problems, []);
+});

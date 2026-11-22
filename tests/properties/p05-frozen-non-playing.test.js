@@ -52,6 +52,9 @@ test("Feature: flappy-kiro, Property 5: Non-playing worlds are frozen", () => {
         }
 
         assert.deepStrictEqual(world, snapshot);
+        assert.strictEqual(world.coinCount, snapshot.coinCount);
+        assert.strictEqual(world.coinTotal, snapshot.coinTotal);
+        assert.deepStrictEqual(world.coins, snapshot.coins);
         assert.strictEqual(world.pipes.count, pipesBefore);
         for (let i = 0; i < world.pipes.count; i++) assert.ok(at(world.pipes, i).live);
         assert.deepStrictEqual(world.ghost, ghostBefore);

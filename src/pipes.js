@@ -47,10 +47,12 @@
 
   // @hot
   // Spawns when the pool is empty or the newest pipe has moved one spacing in.
+  // Returns true only when a pipe was created.
   function maybeSpawn(cfg, pool, rng) {
     if (pool.count === 0 || poolApi.at(pool, pool.count - 1).x <= cfg.canvas.width - cfg.pipes.spacing) {
-      spawnPipe(cfg, pool, rng);
+      return spawnPipe(cfg, pool, rng);
     }
+    return false;
   }
 
   var api = {

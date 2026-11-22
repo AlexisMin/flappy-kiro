@@ -25,6 +25,8 @@ function makeCtx() {
       return m.startsWith("create") ? { addColorStop() {} } : undefined;
     };
   }
+  // Deterministic width so the real fitting path (fitFontSize with measureText) runs.
+  ctx.measureText = (text) => ({ width: String(text).length * 6 });
   for (const p of FORBIDDEN) {
     Object.defineProperty(ctx, p, { set(v) { sets.push({ prop: p, value: v }); }, get() { return undefined; } });
   }
@@ -214,4 +216,23 @@ test("destinations are integers and world floats stay unchanged", () => {
   );
   assert.strictEqual(world.ghost.x, 100.3);
   assert.strictEqual(pool.at(world.pipes, 0).x, 200.4);
+});
+
+test("new sprites exist after build and draw(world) without ui still draws only base-game content", () => {
+  const { world, cache, ctx, renderer } = setup();
+  assert.ok(cache.sprites.coin, "coin sprite built");
+  livePlaying(world);
+  ctx.calls.length = 0;
+  renderer.draw(world);
+  const blits = ctx.calls.filter((c) => c.name === "drawImage").map((c) => c.args[0]);
+  assert.ok(!blits.includes(cache.sprites.coin), "no coins in a world without coins");
+  assert.strictEqual(blits.filter((x) => x === cache.sprites.pipeBody).length, 4);
+});
+
+test("SpriteCache lang argument is optional and setLanguage keeps base sprites usable", () => {
+  const f = makeFactory();
+  const cache = new SpriteCache(cfg, f.create, PR);
+  assert.strictEqual(cache.lang, cfg.i18n.languages[0]);
+  const other = new SpriteCache(cfg, f.create, PR, "en");
+  assert.strictEqual(other.lang, "en");
 });
